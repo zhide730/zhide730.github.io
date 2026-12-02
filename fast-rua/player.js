@@ -1,0 +1,134 @@
+"use strict";
+
+const byId = id => document.getElementById(id);
+const video = byId("video");
+const player = byId("player");
+const play = byId("play");
+const start = byId("start");
+const seek = byId("seek");
+const overlay = byId("overlay");
+const switchButton = byId("code-toggle");
+const full = byId("fullscreen");
+const code = byId("cue-code");
+const cues = JSON.parse(byId("trace").textContent);
+const tokenPattern = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:for|in|if|else|elif|return|not|and|or|def|lambda|True|False|None|import|from)\b|\brobot\.\w+|\b\d+(?:\.\d+)?\b/g;
+let displayed = undefined;
+let pendingSeek;
+
+function duration() {
+  return Number.isFinite(video.duration) ? video.duration : Number(seek.max);
+}
+
+function timeString(value) {
+  const second = Math.floor(Math.max(0, value));
+  return `${Math.floor(second / 60)}:${String(second % 60).padStart(2, "0")}`;
+}
+
+function highlight(line) {
+  const fragment = document.createDocumentFragment();
+  let previous = 0;
+  for (const match of line.matchAll(tokenPattern)) {
+    fragment.append(line.slice(previous, match.index));
+    const token = document.createElement("span");
+    token.textContent = match[0];
+    token.className = match[0][0] === "#" ? "comment"
+      : /^['"]/.test(match[0]) ? "string"
+      : /^\d/.test(match[0]) ? "number"
+      : match[0].startsWith("robot.") ? "action" : "keyword";
+    fragment.append(token);
+    previous = match.index + match[0].length;
+  }
+  fragment.append(line.slice(previous));
+  return fragment;
+}
+
+function showCue(cue) {
+  overlay.hidden = !cue || switchButton.getAttribute("aria-checked") !== "true";
+  if (displayed === cue) return;
+  displayed = cue;
+  byId("cue-label").textContent = cue ? `Turn ${String(cue.turn).padStart(2, "0")}` : "";
+  code.replaceChildren();
+  if (!cue) return;
+  for (const [index, line] of cue.code.split("\n").entries()) {
+    const row = document.createElement("span");
+    row.className = "code-line";
+    const lineNumber = document.createElement("span");
+    lineNumber.className = "line-number";
+    lineNumber.setAttribute("aria-hidden", "true");
+    lineNumber.textContent = index + 1;
+    row.append(lineNumber, highlight(line));
+    code.append(row);
+  }
+  overlay.querySelector("pre").scrollTo(0, 0);
+}
+
+function update() {
+  const elapsed = video.currentTime;
+  const total = duration();
+  const cue = cues.findLast(item => item.at <= elapsed + .008);
+  showCue(cue);
+  seek.style.setProperty("--played", `${Math.min(elapsed / total * 100, 100)}%`);
+  seek.value = elapsed;
+  seek.setAttribute("aria-valuetext", timeString(elapsed));
+  byId("time").textContent = `${timeString(elapsed)} / ${timeString(total)}`;
+}
+
+function playbackState() {
+  const playing = !video.paused && !video.ended;
+  play.dataset.playing = playing;
+  play.setAttribute("aria-label", playing ? "Pause" : "Play");
+  start.hidden = playing || video.currentTime > .05;
+  update();
+}
+
+function togglePlayback() {
+  if (!video.paused && !video.ended) {
+    video.pause();
+  } else {
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(() => {
+      byId("error").hidden = false;
+    });
+  }
+}
+
+function seekTo(value) {
+  if (video.readyState >= 1) {
+    video.currentTime = Math.min(value, duration());
+    update();
+  } else {
+    pendingSeek = value;
+  }
+}
+
+if (!document.fullscreenEnabled) full.hidden = true;
+full.addEventListener("click", () => {
+  const request = document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();
+  request.catch(() => {});
+});
+document.addEventListener("fullscreenchange", () => {
+  full.setAttribute("aria-label", document.fullscreenElement ? "Exit full screen" : "Full screen");
+});
+switchButton.addEventListener("click", () => {
+  switchButton.setAttribute("aria-checked", switchButton.getAttribute("aria-checked") !== "true");
+  update();
+});
+play.addEventListener("click", togglePlayback);
+start.addEventListener("click", togglePlayback);
+video.addEventListener("click", togglePlayback);
+seek.addEventListener("input", () => seekTo(Number(seek.value)));
+video.addEventListener("loadedmetadata", () => {
+  seek.max = duration();
+  if (pendingSeek !== undefined) {
+    seekTo(pendingSeek);
+    pendingSeek = undefined;
+  }
+  update();
+});
+for (const event of ["play", "pause", "ended", "seeked"]) video.addEventListener(event, playbackState);
+for (const event of ["timeupdate", "seeking"]) video.addEventListener(event, update);
+video.addEventListener("error", () => { byId("error").hidden = false; });
+
+video.controls = false;
+byId("transport").hidden = false;
+playbackState();
