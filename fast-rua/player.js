@@ -12,7 +12,7 @@ const full = byId("fullscreen");
 const code = byId("cue-code");
 const replyBlock = byId("reply-block");
 const reply = byId("cue-reply");
-const overlayBody = byId("overlay-body");
+const codeScroll = byId("code-scroll");
 const cues = JSON.parse(byId("trace").textContent);
 const tokenPattern = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:for|in|if|else|elif|return|not|and|or|def|lambda|True|False|None|import|from)\b|\brobot\.\w+|\b\d+(?:\.\d+)?\b/g;
 let displayed = undefined;
@@ -67,7 +67,7 @@ function showCue(cue) {
     row.append(lineNumber, text);
     code.append(row);
   }
-  overlayBody.scrollTop = 0;
+  codeScroll.scrollTop = 0;
 }
 
 function update() {

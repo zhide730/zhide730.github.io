@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fast-RUA: Post-Training a Real-Time Robot-Use Agent. Project overview and a real-world Franka Research 3 demo with synchronized Python code.">
   <title>Fast-RUA · Post-Training a Real-Time Robot-Use Agent</title>
-  <link rel="stylesheet" href="./style.css?v=full-code">
-  <script defer src="./player.js?v=full-code"></script>
+  <link rel="stylesheet" href="./style.css?v=scroll-code">
+  <script defer src="./player.js?v=scroll-code"></script>
 </head>
 <body>
   <main class="shell">
@@ -27,7 +27,7 @@
           <button id="code-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-controls="overlay">
             <span>Reply &amp; code</span><span class="switch-track" aria-hidden="true"></span>
           </button>
-          <a class="download" href="./assets/square-root-code.mp4?v=full-code" download="fast-rua-whiteboard.mp4">MP4</a>
+          <a class="download" href="./assets/square-root-code.mp4?v=scroll-code" download="fast-rua-whiteboard.mp4">MP4</a>
         </div>
       </div>
       <div class="demo-bar">
@@ -47,13 +47,13 @@
               <span>MODEL OUTPUT</span>
               <span id="cue-label"></span>
             </div>
-            <div id="overlay-body" class="overlay-body" tabindex="0">
+            <div class="overlay-body">
               <div id="reply-block" class="reply-block" hidden>
                 <div class="output-label">MODEL REPLY</div>
                 <p id="cue-reply"></p>
               </div>
               <div class="output-label python-label">PYTHON</div>
-              <pre aria-label="Python code for the current turn"><code id="cue-code"></code></pre>
+              <pre id="code-scroll" tabindex="0" aria-label="Scrollable Python code for the current turn"><code id="cue-code"></code></pre>
             </div>
           </aside>
         </div>
