@@ -10,7 +10,9 @@ const overlay = byId("overlay");
 const switchButton = byId("code-toggle");
 const full = byId("fullscreen");
 const code = byId("cue-code");
-const openingStill = byId("opening-still");
+const replyBlock = byId("reply-block");
+const reply = byId("cue-reply");
+const overlayBody = byId("overlay-body");
 const cues = JSON.parse(byId("trace").textContent);
 const tokenPattern = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:for|in|if|else|elif|return|not|and|or|def|lambda|True|False|None|import|from)\b|\brobot\.\w+|\b\d+(?:\.\d+)?\b/g;
 let displayed = undefined;
@@ -48,6 +50,8 @@ function showCue(cue) {
   if (displayed === cue) return;
   displayed = cue;
   byId("cue-label").textContent = cue ? `Turn ${String(cue.turn).padStart(2, "0")}` : "";
+  reply.textContent = cue?.reply ?? "";
+  replyBlock.hidden = !cue?.reply;
   code.replaceChildren();
   if (!cue) return;
   for (const [index, line] of cue.code.split("\n").entries()) {
@@ -60,7 +64,8 @@ function showCue(cue) {
     row.append(lineNumber, highlight(line));
     code.append(row);
   }
-  overlay.querySelector("pre").scrollTo(0, 0);
+  overlayBody.scrollTop = 0;
+  code.parentElement.scrollLeft = 0;
 }
 
 function update() {
@@ -68,8 +73,6 @@ function update() {
   const total = duration();
   const cue = cues.findLast(item => item.at <= elapsed + .008);
   showCue(cue);
-  openingStill.hidden = elapsed >= Number(video.dataset.openingStill)
-    || (elapsed === 0 && video.paused);
   seek.style.setProperty("--played", `${Math.min(elapsed / total * 100, 100)}%`);
   seek.value = elapsed;
   seek.setAttribute("aria-valuetext", timeString(elapsed));
