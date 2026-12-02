@@ -17,6 +17,7 @@ const cues = JSON.parse(byId("trace").textContent);
 const tokenPattern = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:for|in|if|else|elif|return|not|and|or|def|lambda|True|False|None|import|from)\b|\brobot\.\w+|\b\d+(?:\.\d+)?\b/g;
 let displayed = undefined;
 let pendingSeek;
+let codeAnimation = 0;
 
 function duration() {
   return Number.isFinite(video.duration) ? video.duration : Number(seek.max);
@@ -46,7 +47,8 @@ function highlight(line) {
 }
 
 function showCue(cue) {
-  overlay.hidden = !cue || switchButton.getAttribute("aria-checked") !== "true";
+  const hide = !cue || switchButton.getAttribute("aria-checked") !== "true";
+  if (overlay.hidden !== hide) overlay.hidden = hide;
   if (displayed === cue) return;
   displayed = cue;
   byId("cue-label").textContent = cue ? `Turn ${String(cue.turn).padStart(2, "0")}` : "";
@@ -70,15 +72,39 @@ function showCue(cue) {
   codeScroll.scrollTop = 0;
 }
 
+function updateCue() {
+  const index = cues.findLastIndex(cue => cue.at <= video.currentTime + .008);
+  showCue(cues[index]);
+  return index;
+}
+
+function scrollCode(index) {
+  if (index < 0 || overlay.hidden) return;
+  const range = codeScroll.scrollHeight - codeScroll.clientHeight;
+  if (range <= 0) return;
+  const startAt = cues[index].at;
+  const endAt = cues[index + 1]?.at ?? duration();
+  const turnDuration = endAt - startAt;
+  if (turnDuration <= 0) return;
+  const hold = Math.min(.5, turnDuration / 4);
+  const fraction = (video.currentTime - startAt - hold) / (turnDuration - 2 * hold);
+  codeScroll.scrollTop = Math.round(range * Math.max(0, Math.min(1, fraction)));
+}
+
+function animateCode() {
+  scrollCode(updateCue());
+  codeAnimation = requestAnimationFrame(animateCode);
+}
+
 function update() {
   const elapsed = video.currentTime;
   const total = duration();
-  const cue = cues.findLast(item => item.at <= elapsed + .008);
-  showCue(cue);
+  const index = updateCue();
   seek.style.setProperty("--played", `${Math.min(elapsed / total * 100, 100)}%`);
   seek.value = elapsed;
   seek.setAttribute("aria-valuetext", timeString(elapsed));
   byId("time").textContent = `${timeString(elapsed)} / ${timeString(total)}`;
+  return index;
 }
 
 function playbackState() {
@@ -87,6 +113,12 @@ function playbackState() {
   play.setAttribute("aria-label", playing ? "Pause" : "Play");
   start.hidden = playing || video.currentTime > .05;
   update();
+  if (playing && !codeAnimation) {
+    codeAnimation = requestAnimationFrame(animateCode);
+  } else if (!playing && codeAnimation) {
+    cancelAnimationFrame(codeAnimation);
+    codeAnimation = 0;
+  }
 }
 
 function togglePlayback() {
@@ -134,7 +166,8 @@ video.addEventListener("loadedmetadata", () => {
   update();
 });
 for (const event of ["play", "pause", "ended", "seeked"]) video.addEventListener(event, playbackState);
-for (const event of ["timeupdate", "seeking"]) video.addEventListener(event, update);
+video.addEventListener("timeupdate", update);
+video.addEventListener("seeking", () => scrollCode(update()));
 video.addEventListener("error", () => { byId("error").hidden = false; });
 
 video.controls = false;
