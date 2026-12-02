@@ -61,11 +61,13 @@ function showCue(cue) {
     lineNumber.className = "line-number";
     lineNumber.setAttribute("aria-hidden", "true");
     lineNumber.textContent = index + 1;
-    row.append(lineNumber, highlight(line));
+    const text = document.createElement("span");
+    text.className = "code-text";
+    text.append(highlight(line));
+    row.append(lineNumber, text);
     code.append(row);
   }
   overlayBody.scrollTop = 0;
-  code.parentElement.scrollLeft = 0;
 }
 
 function update() {
