@@ -10,6 +10,7 @@ const overlay = byId("overlay");
 const switchButton = byId("code-toggle");
 const full = byId("fullscreen");
 const code = byId("cue-code");
+const openingStill = byId("opening-still");
 const cues = JSON.parse(byId("trace").textContent);
 const tokenPattern = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:for|in|if|else|elif|return|not|and|or|def|lambda|True|False|None|import|from)\b|\brobot\.\w+|\b\d+(?:\.\d+)?\b/g;
 let displayed = undefined;
@@ -67,6 +68,8 @@ function update() {
   const total = duration();
   const cue = cues.findLast(item => item.at <= elapsed + .008);
   showCue(cue);
+  openingStill.hidden = elapsed >= Number(video.dataset.openingStill)
+    || (elapsed === 0 && video.paused);
   seek.style.setProperty("--played", `${Math.min(elapsed / total * 100, 100)}%`);
   seek.value = elapsed;
   seek.setAttribute("aria-valuetext", timeString(elapsed));
