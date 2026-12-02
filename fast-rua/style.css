@@ -90,6 +90,15 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
 .details { margin: .65rem 0 2rem; color: var(--sub); font-size: .875rem; }
 .details span { margin-inline: .28em; }
 
+.additional-demos { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 3vw, 2.15rem) 3rem; }
+.demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+.demo-grid-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 43rem; margin: 1.4rem auto 0; }
+.demo-clip { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.demo-clip figcaption { display: flex; justify-content: space-between; gap: .45rem; align-items: baseline; margin-bottom: .45rem; color: var(--blue-deep); font-size: .92rem; font-weight: 650; }
+.demo-clip time { color: var(--sub); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+.demo-clip video { width: 100%; height: auto; aspect-ratio: 16/9; margin-top: auto; border: 1px solid var(--blue-deep); border-radius: 9px; background: var(--player); }
+.demo-grid-portrait video { aspect-ratio: 9/16; }
+
 @media (max-width: 950px) {
   .page { display: block; }
   .site-nav { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
@@ -104,5 +113,7 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
   .overlay { top: 6px; right: 6px; width: min(55%, 24rem); max-height: calc(100% - 12px); }
   .overlay-header { padding: .25rem .4rem; font-size: .72rem; }
   .reply-block { max-height: 5.8rem; overflow: auto; }
+  .demo-grid { grid-template-columns: 1fr; }
+  .demo-grid-portrait { max-width: 24rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
