@@ -6,7 +6,6 @@
   <meta name="description" content="Fast-RUA: Post-Training a Real-Time Robot-Use Agent. Project overview and real-world Franka Research 3 demos with synchronized model replies and Python code.">
   <title>Fast-RUA · Post-Training a Real-Time Robot-Use Agent</title>
   <link rel="stylesheet" href="./style.css?v=hd-angles">
-  <script defer src="./player.js?v=auto-scroll"></script>
 </head>
 <body id="top">
   <header class="intro">
@@ -30,58 +29,9 @@
         <p>Robot-use agents (RUAs) have demonstrated strong capabilities in robotic manipulation, yet two major barriers hinder their practical deployment: strong performance often relies on frontier proprietary models, and high inference latency can stretch the completion time of a single task to tens of minutes. As an initial effort toward locally deployable, real-time robot-use agents, we introduce Fast-RUA, an agent based on an open-source model. Our approach makes two key design choices. First, we observe that frontier models often perform extensive spatial reasoning and computation, including calculations involving camera intrinsics, extrinsics, and geometric relationships. We enable the model to directly invoke dedicated 3D perception tools to reduce this burden. Second, while reasoning is critical for strong performance, lengthy reasoning traces introduce substantial latency. We train a Qwen model to reason concisely through supervised fine-tuning (SFT) on expert traces with concise reasoning, followed by reinforcement learning (RL) in simulated environments. Together, the tool harness and concise expert traces shorten rollouts, accelerating RL training, and enable the agent to make tool calls in less than one second. On LIBERO, the Fast-RUA learning curve reaches 88.76% after 30 RL updates in about 10 hours, above GPT-6 Astra's 80.6% reference. On the held-out RoboLab benchmark, the base model achieves 20.0%, and LIBERO RL improves paired zero-shot success from 42.1% after SFT to 50.8%. Fast-RUA also operates in real time on long-horizon, real-world tasks, achieving execution speeds comparable to those of human teleoperators.</p>
       </section>
 
-      <section class="demo" aria-labelledby="demos">
+      <section class="additional-demos" id="more-demos" aria-labelledby="demos">
         <div class="gallery-heading">
-          <h2 id="demos">Real-World Demo</h2>
-          <div class="demo-actions">
-            <button id="code-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-controls="overlay">
-              <span>Reply &amp; code</span><span class="switch-track" aria-hidden="true"></span>
-            </button>
-            <a class="download" href="./assets/square-root-hd-code.mp4" download="fast-rua-whiteboard-hd.mp4">MP4</a>
-          </div>
-        </div>
-        <div class="demo-bar">
-          <h3>Solving a whiteboard equation</h3>
-          <div class="equation" aria-label="The square root of x plus one equals three. The solution is x equals four."><span>√x + 1 = 3</span><strong>x = 4</strong></div>
-        </div>
-        <div id="player" class="player">
-          <div id="screen" class="screen">
-            <video id="video" muted playsinline controls preload="metadata" width="1764" height="1080" poster="./assets/square-root-hd.jpg"
-                   aria-label="A Franka Research 3 writes x equals 4 on a whiteboard">
-              <source src="./assets/square-root-hd.mp4" type="video/mp4">
-              <source src="./assets/square-root-hd.webm" type="video/webm">
-            </video>
-            <button id="start" class="start" type="button" aria-label="Play the demo" hidden><span class="play-mark" aria-hidden="true"></span></button>
-          </div>
-          <div class="transport" id="transport" hidden>
-            <button id="play" class="play" type="button" aria-label="Play" aria-controls="video"><span class="play-mark" aria-hidden="true"></span></button>
-            <input id="seek" type="range" min="0" max="24.2" step="0.01" value="0" aria-label="Playback position">
-            <span id="time" class="time">0:00 / 0:24</span>
-            <button id="fullscreen" class="fullscreen" type="button" aria-label="Full screen" aria-controls="player"><span aria-hidden="true"></span></button>
-          </div>
-          <aside id="overlay" class="overlay" aria-label="Synchronized model reply and Python code" hidden>
-            <div class="overlay-header">
-              <span>MODEL OUTPUT</span>
-              <span id="cue-label"></span>
-            </div>
-            <div class="overlay-body">
-              <div id="reply-block" class="reply-block" hidden>
-                <div class="output-label">MODEL REPLY</div>
-                <p id="cue-reply"></p>
-              </div>
-              <div class="output-label python-label">PYTHON</div>
-              <pre id="code-scroll" tabindex="0" aria-label="Scrollable Python code for the current turn"><code id="cue-code"></code></pre>
-            </div>
-          </aside>
-          <p id="error" class="error" hidden role="status">The video could not play. Download the MP4 to watch it.</p>
-        </div>
-
-        <p class="details">Franka Research 3 <span aria-hidden="true">·</span> Qwen 27B <span aria-hidden="true">·</span> 24 s</p>
-      </section>
-
-      <section class="additional-demos" aria-labelledby="more-demos">
-        <div class="gallery-heading">
-          <h2 id="more-demos">More Real-World Demos</h2>
+          <h2 id="demos">Real-World Demos</h2>
         </div>
         <div class="demo-grid demo-grid-landscape">
           <figure class="demo-clip">
@@ -130,6 +80,5 @@
       </section>
     </main>
   </div>
-  <script type="application/json" id="trace">[{"turn":3,"at":0.861,"until":4.334,"reply":"The equation is √x + 1 = 3, so x = 4. I’ll measure the writing frame and hover above the blank space to the right of the equals sign.","code":"board_z = 0.082\nfirst_xy = np.array([0.428,0.031])\neq_xy = np.array([0.432,-0.043])\nu_right = (eq_xy-first_xy)/np.linalg.norm(eq_xy-first_xy)\nu_down = np.array([u_right[1],-u_right[0]])\nH=0.075; W=0.040\nans_xy=eq_xy+0.042*u_right\nprint('right vector',u_right,'down vector',u_down,'answer start',ans_xy)\ndef pt_xy(sr,sd):\n    return ans_xy+(sr*W)*u_right+(sd*H)*u_down\nstrokes=[ [(-0.25,-0.5),(-0.4,0.1),(0.45,0.1)],[(0.15,-0.5),(0.15,0.5)] ]\np0=pt_xy(*strokes[0][0])\nprint('p0',p0)\nhover=(float(p0[0]),float(p0[1]),board_z+0.125)\nprint(robot.goto(hover,pitch=90,yaw=180,roll=0))\nrobot.look('all',tile=True)"},{"turn":4,"at":4.962,"until":7.003,"reply":"","code":"touch=robot.goto((float(p0[0]),float(p0[1]),max(board_z+0.040,0.120)),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(touch)\ncontact_z=float(robot.state().at[2])\nprint('contact_z',contact_z)\nrobot.look('all',tile=True)"},{"turn":5,"at":7.931,"until":8.812,"reply":"The marker stopped at the whiteboard surface. I’ll keep it in contact, press down 4 mm, and trace the first stroke of the “4.”","code":"z_write=max(contact_z-0.004,0.105)\nprint('writing z',z_write)\npress=robot.goto((float(p0[0]),float(p0[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(press)\nrobot.look('over_shoulder',crop=(310,225,405,320),zoom=4)\nprint(robot.state())"},{"turn":6,"at":9.571,"until":12.407,"reply":"","code":"for waypoint in strokes[0][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    move=robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12)\n    print(move)\n    print(robot.state())\n    robot.look('all',tile=True)"},{"turn":7,"at":13.357,"until":15.011,"reply":"The first stroke is complete. I’ll lift the marker slightly, move to the start of the vertical stroke, and lower it back to the board.","code":"lift=robot.goto(by=(0,0,0.030),pitch=90,yaw=180,roll=0)\nprint(lift)\nif lift.ok:\n    p1=pt_xy(*strokes[1][0])\n    print('second stroke start',p1)\n    above=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\n    print(above)\n    if above.ok:\n        print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"},{"turn":8,"at":15.674,"until":18.417,"reply":"","code":"p1=pt_xy(*strokes[1][0])\nprint('second stroke start',p1)\nabove=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\nprint(above)\nif above.ok:\n    print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"},{"turn":9,"at":19.103,"until":20.849,"reply":"","code":"for waypoint in strokes[1][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    print(robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12))\nrobot.look('all',tile=True)"},{"turn":10,"at":21.663,"until":23.192,"reply":"The “4” is written. I’ll lift the marker clear and withdraw to the side, keeping the gripper closed, then check the completed equation.","code":"clear=robot.goto(by=(0,0,0.10),pitch=90,yaw=180,roll=0)\nprint(clear)\nrobot.look('all',tile=True)\nprint(robot.state())"}]</script>
 </body>
 </html>
