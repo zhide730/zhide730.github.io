@@ -5,158 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fast-RUA: Post-Training a Real-Time Robot-Use Agent. Project overview and real-world Franka Research 3 demos with synchronized model replies and Python code.">
   <title>Fast-RUA · Post-Training a Real-Time Robot-Use Agent</title>
-  <link rel="stylesheet" href="./style.css?v=paper-article">
+  <link rel="stylesheet" href="./style.css?v=reasoning-top">
   <script defer src="./gallery.js?v=paper-article"></script>
 </head>
 <body id="top">
   <header class="masthead">
     <div class="masthead-inner">
       <a class="wordmark" href="#top">Fast-RUA</a>
-      <a class="masthead-demos" href="#demos">Watch demos</a>
+      <a class="masthead-demos" href="#reasoning">Watch demos</a>
     </div>
   </header>
 
-  <div class="page">
-    <nav class="contents" aria-label="Contents">
-      <p>Contents</p>
-      <ul>
-        <li><a href="#abstract">Abstract</a></li>
-        <li><a href="#demos">Real-World Demos</a>
-          <ul>
-            <li><a href="#reasoning">Reasoning tasks</a></li>
-            <li><a href="#evaluation">Evaluation tasks</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-
-    <main id="main">
+  <main id="main">
+    <div class="showcase">
       <header class="article-header">
-        <h1><span>Fast-RUA</span>Post-Training a Real-Time Robot-Use Agent</h1>
+        <h1><span>Post-Training</span> a <span>Real-Time</span> <span>Robot-Use</span> Agent</h1>
       </header>
 
-      <section class="abstract" aria-labelledby="abstract">
-        <h2 id="abstract">Abstract</h2>
-        <p>Robot-use agents (RUAs) have demonstrated strong capabilities in robotic manipulation, yet two major barriers hinder their practical deployment: strong performance often relies on frontier proprietary models, and high inference latency can stretch the completion time of a single task to tens of minutes. As an initial effort toward locally deployable, real-time robot-use agents, we introduce Fast-RUA, an agent based on an open-source model. Our approach makes two key design choices. First, we observe that frontier models often perform extensive spatial reasoning and computation, including calculations involving camera intrinsics, extrinsics, and geometric relationships. We enable the model to directly invoke dedicated 3D perception tools to reduce this burden. Second, while reasoning is critical for strong performance, lengthy reasoning traces introduce substantial latency. We train a Qwen model to reason concisely through supervised fine-tuning (SFT) on expert traces with concise reasoning, followed by reinforcement learning (RL) in simulated environments. Together, the tool harness and concise expert traces shorten rollouts, accelerating RL training, and enable the agent to make tool calls in less than one second. On LIBERO, the Fast-RUA learning curve reaches 88.76% after 30 RL updates in about 10 hours, above GPT-6 Astra's 80.6% reference. On the held-out RoboLab benchmark, the base model achieves 20.0%, and LIBERO RL improves paired zero-shot success from 42.1% after SFT to 50.8%. Fast-RUA also operates in real time on long-horizon, real-world tasks, achieving execution speeds comparable to those of human teleoperators.</p>
+      <section class="reasoning-showcase" aria-labelledby="reasoning">
+        <h2 id="reasoning">Reasoning tasks</h2>
+        <div class="demo-viewer" data-demo-viewer="reasoning">
+          <figure class="demo-clip" id="demo-arithmetic">
+            <video controls muted playsinline preload="none" width="1764" height="1080"
+                   aria-labelledby="demo-arithmetic-title" poster="./assets/demos/square-root-writing.jpg">
+              <source src="./assets/demos/square-root-writing.webm" type="video/webm">
+              <source src="./assets/demos/square-root-writing.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <div>
+                <strong id="demo-arithmetic-title" class="demo-title">Handwritten equation</strong>
+                <p>The robot solves √x + 1 = 3 and writes the answer 4 on the whiteboard.</p>
+              </div>
+              <time datetime="PT24S">0:24</time>
+            </figcaption>
+          </figure>
+          <figure class="demo-clip" id="demo-hanoi">
+            <video controls muted playsinline preload="none" width="1764" height="1080"
+                   aria-labelledby="demo-hanoi-title" poster="./assets/demos/tower-of-hanoi.jpg">
+              <source src="./assets/demos/tower-of-hanoi.webm" type="video/webm">
+              <source src="./assets/demos/tower-of-hanoi.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <div>
+                <strong id="demo-hanoi-title" class="demo-title">Tower of Hanoi</strong>
+                <p>The robot moves the three-disk tower from the rear peg to the front peg in seven moves.</p>
+              </div>
+              <time datetime="PT3M32S">3:32</time>
+            </figcaption>
+          </figure>
+        </div>
       </section>
+    </div>
 
-      <section class="real-world" id="more-demos" aria-labelledby="demos">
-        <h2 id="demos">Real-World Demos</h2>
-        <p class="reading-width">See the seven tasks from Figure 6 on Franka Research 3. Each video shows the model’s recorded replies and Python code alongside the robot’s actions.</p>
+    <div class="page">
+      <nav class="contents" aria-label="Contents">
+        <p>Contents</p>
+        <ul>
+          <li><a href="#reasoning">Reasoning tasks</a></li>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#demos">Real-World Demos</a>
+            <ul>
+              <li><a href="#evaluation">Evaluation tasks</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
 
-        <section class="demo-section" aria-labelledby="reasoning">
-          <h3 id="reasoning">Reasoning tasks</h3>
-          <p class="reading-width">The robot solves a handwritten equation and carries out the seven-move plan for the Tower of Hanoi.</p>
-          <div class="demo-viewer" data-demo-viewer="reasoning">
-            <figure class="demo-clip" id="demo-arithmetic">
-              <video controls muted playsinline preload="none" width="1764" height="1080"
-                     aria-labelledby="demo-arithmetic-title" poster="./assets/demos/square-root-writing.jpg">
-                <source src="./assets/demos/square-root-writing.webm" type="video/webm">
-                <source src="./assets/demos/square-root-writing.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-arithmetic-title" class="demo-title">Handwritten equation</strong>
-                  <p>The robot solves √x + 1 = 3 and writes the answer 4 on the whiteboard.</p>
-                </div>
-                <time datetime="PT24S">0:24</time>
-              </figcaption>
-            </figure>
-            <figure class="demo-clip" id="demo-hanoi">
-              <video controls muted playsinline preload="none" width="1764" height="1080"
-                     aria-labelledby="demo-hanoi-title" poster="./assets/demos/tower-of-hanoi.jpg">
-                <source src="./assets/demos/tower-of-hanoi.webm" type="video/webm">
-                <source src="./assets/demos/tower-of-hanoi.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-hanoi-title" class="demo-title">Tower of Hanoi</strong>
-                  <p>The robot moves the three-disk tower from the rear peg to the front peg in seven moves.</p>
-                </div>
-                <time datetime="PT3M32S">3:32</time>
-              </figcaption>
-            </figure>
-          </div>
+      <div class="article">
+        <section class="abstract" aria-labelledby="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>Robot-use agents (RUAs) have demonstrated strong capabilities in robotic manipulation, yet two major barriers hinder their practical deployment: strong performance often relies on frontier proprietary models, and high inference latency can stretch the completion time of a single task to tens of minutes. As an initial effort toward locally deployable, real-time robot-use agents, we introduce Fast-RUA, an agent based on an open-source model. Our approach makes two key design choices. First, we observe that frontier models often perform extensive spatial reasoning and computation, including calculations involving camera intrinsics, extrinsics, and geometric relationships. We enable the model to directly invoke dedicated 3D perception tools to reduce this burden. Second, while reasoning is critical for strong performance, lengthy reasoning traces introduce substantial latency. We train a Qwen model to reason concisely through supervised fine-tuning (SFT) on expert traces with concise reasoning, followed by reinforcement learning (RL) in simulated environments. Together, the tool harness and concise expert traces shorten rollouts, accelerating RL training, and enable the agent to make tool calls in less than one second. On LIBERO, the Fast-RUA learning curve reaches 88.76% after 30 RL updates in about 10 hours, above GPT-6 Astra's 80.6% reference. On the held-out RoboLab benchmark, the base model achieves 20.0%, and LIBERO RL improves paired zero-shot success from 42.1% after SFT to 50.8%. Fast-RUA also operates in real time on long-horizon, real-world tasks, achieving execution speeds comparable to those of human teleoperators.</p>
         </section>
 
-        <section class="demo-section" aria-labelledby="evaluation">
-          <h3 id="evaluation">Evaluation tasks</h3>
-          <p class="reading-width">These five tasks are the real-robot benchmark in the paper, spanning sorting, handover and arithmetic with number tiles.</p>
-          <div class="demo-viewer" data-demo-viewer="evaluation">
-            <figure class="demo-clip" id="demo-drawers">
-              <video controls muted playsinline preload="none" width="1920" height="1080"
-                     aria-labelledby="demo-drawers-title" poster="./assets/demos/colored-drawers.jpg">
-                <source src="./assets/demos/colored-drawers.webm" type="video/webm">
-                <source src="./assets/demos/colored-drawers.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-drawers-title" class="demo-title">Color-matched drawers</strong>
-                  <p>The robot sorts blocks into drawers of the same color and closes both drawers.</p>
-                </div>
-                <time datetime="PT2M58S">2:58</time>
-              </figcaption>
-            </figure>
-            <figure class="demo-clip" id="demo-tube-sorting">
-              <video controls muted playsinline preload="none" width="1920" height="1080"
-                     aria-labelledby="demo-tube-sorting-title" poster="./assets/demos/color-sorting.jpg">
-                <source src="./assets/demos/color-sorting.webm" type="video/webm">
-                <source src="./assets/demos/color-sorting.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-tube-sorting-title" class="demo-title">Tube sorting</strong>
-                  <p>The robot sorts the tubes into two bins by cap color.</p>
-                </div>
-                <time datetime="PT1M28S">1:28</time>
-              </figcaption>
-            </figure>
-            <figure class="demo-clip" id="demo-pen">
-              <video controls muted playsinline preload="none" width="1080" height="1920"
-                     aria-labelledby="demo-pen-title" poster="./assets/demos/pen-holder.jpg">
-                <source src="./assets/demos/pen-holder.webm" type="video/webm">
-                <source src="./assets/demos/pen-holder.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-pen-title" class="demo-title">Marker in a cup</strong>
-                  <p>The robot picks up the marker, turns it upright and places it inside the cup.</p>
-                </div>
-                <time datetime="PT33S">0:33</time>
-              </figcaption>
-            </figure>
-            <figure class="demo-clip" id="demo-tree">
-              <video controls muted playsinline preload="none" width="1080" height="1920"
-                     aria-labelledby="demo-tree-title" poster="./assets/demos/christmas-tree.jpg">
-                <source src="./assets/demos/christmas-tree.webm" type="video/webm">
-                <source src="./assets/demos/christmas-tree.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-tree-title" class="demo-title">Tree handover</strong>
-                  <p>The robot lifts the miniature Christmas tree upright and presents it for the recipient to take.</p>
-                </div>
-                <time datetime="PT42S">0:42</time>
-              </figcaption>
-            </figure>
-            <figure class="demo-clip" id="demo-tile-equation">
-              <video controls muted playsinline preload="none" width="1280" height="720"
-                     aria-labelledby="demo-tile-equation-title" poster="./assets/demos/tile-equation.jpg">
-                <source src="./assets/demos/tile-equation.webm" type="video/webm">
-                <source src="./assets/demos/tile-equation.mp4" type="video/mp4">
-              </video>
-              <figcaption>
-                <div>
-                  <strong id="demo-tile-equation-title" class="demo-title">Tile equation</strong>
-                  <p>The robot selects the green 3 and places it in the blank to complete 5 + 3 = 8.</p>
-                </div>
-                <time datetime="PT37S">0:37</time>
-              </figcaption>
-            </figure>
-          </div>
+        <section class="real-world" id="more-demos" aria-labelledby="demos">
+          <h2 id="demos">Real-World Demos</h2>
+          <p class="reading-width">Figure 6 includes the two <a href="#reasoning">reasoning tasks</a> above and the five evaluation tasks below. Each video shows the model’s recorded replies and Python code alongside the robot’s actions.</p>
+          <section class="demo-section" aria-labelledby="evaluation">
+            <h3 id="evaluation">Evaluation tasks</h3>
+            <p class="reading-width">These five tasks are the real-robot benchmark in the paper, spanning sorting, handover and arithmetic with number tiles.</p>
+            <div class="demo-viewer" data-demo-viewer="evaluation">
+              <figure class="demo-clip" id="demo-drawers">
+                <video controls muted playsinline preload="none" width="1920" height="1080"
+                       aria-labelledby="demo-drawers-title" poster="./assets/demos/colored-drawers.jpg">
+                  <source src="./assets/demos/colored-drawers.webm" type="video/webm">
+                  <source src="./assets/demos/colored-drawers.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                  <div>
+                    <strong id="demo-drawers-title" class="demo-title">Color-matched drawers</strong>
+                    <p>The robot sorts blocks into drawers of the same color and closes both drawers.</p>
+                  </div>
+                  <time datetime="PT2M58S">2:58</time>
+                </figcaption>
+              </figure>
+              <figure class="demo-clip" id="demo-tube-sorting">
+                <video controls muted playsinline preload="none" width="1920" height="1080"
+                       aria-labelledby="demo-tube-sorting-title" poster="./assets/demos/color-sorting.jpg">
+                  <source src="./assets/demos/color-sorting.webm" type="video/webm">
+                  <source src="./assets/demos/color-sorting.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                  <div>
+                    <strong id="demo-tube-sorting-title" class="demo-title">Tube sorting</strong>
+                    <p>The robot sorts the tubes into two bins by cap color.</p>
+                  </div>
+                  <time datetime="PT1M28S">1:28</time>
+                </figcaption>
+              </figure>
+              <figure class="demo-clip" id="demo-pen">
+                <video controls muted playsinline preload="none" width="1080" height="1920"
+                       aria-labelledby="demo-pen-title" poster="./assets/demos/pen-holder.jpg">
+                  <source src="./assets/demos/pen-holder.webm" type="video/webm">
+                  <source src="./assets/demos/pen-holder.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                  <div>
+                    <strong id="demo-pen-title" class="demo-title">Marker in a cup</strong>
+                    <p>The robot picks up the marker, turns it upright and places it inside the cup.</p>
+                  </div>
+                  <time datetime="PT33S">0:33</time>
+                </figcaption>
+              </figure>
+              <figure class="demo-clip" id="demo-tree">
+                <video controls muted playsinline preload="none" width="1080" height="1920"
+                       aria-labelledby="demo-tree-title" poster="./assets/demos/christmas-tree.jpg">
+                  <source src="./assets/demos/christmas-tree.webm" type="video/webm">
+                  <source src="./assets/demos/christmas-tree.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                  <div>
+                    <strong id="demo-tree-title" class="demo-title">Tree handover</strong>
+                    <p>The robot lifts the miniature Christmas tree upright and presents it for the recipient to take.</p>
+                  </div>
+                  <time datetime="PT42S">0:42</time>
+                </figcaption>
+              </figure>
+              <figure class="demo-clip" id="demo-tile-equation">
+                <video controls muted playsinline preload="none" width="1280" height="720"
+                       aria-labelledby="demo-tile-equation-title" poster="./assets/demos/tile-equation.jpg">
+                  <source src="./assets/demos/tile-equation.webm" type="video/webm">
+                  <source src="./assets/demos/tile-equation.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                  <div>
+                    <strong id="demo-tile-equation-title" class="demo-title">Tile equation</strong>
+                    <p>The robot selects the green 3 and places it in the blank to complete 5 + 3 = 8.</p>
+                  </div>
+                  <time datetime="PT37S">0:37</time>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
         </section>
-      </section>
-    </main>
-  </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
