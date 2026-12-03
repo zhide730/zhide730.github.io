@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fast-RUA: Post-Training a Real-Time Robot-Use Agent. Project overview and real-world Franka Research 3 demos with synchronized model replies and Python code.">
   <title>Fast-RUA · Post-Training a Real-Time Robot-Use Agent</title>
-  <link rel="stylesheet" href="./style.css?v=real-world-demos">
+  <link rel="stylesheet" href="./style.css?v=hd-angles">
   <script defer src="./player.js?v=auto-scroll"></script>
 </head>
 <body id="top">
@@ -37,7 +37,7 @@
             <button id="code-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-controls="overlay">
               <span>Reply &amp; code</span><span class="switch-track" aria-hidden="true"></span>
             </button>
-            <a class="download" href="./assets/square-root-code.mp4?v=scroll-code" download="fast-rua-whiteboard.mp4">MP4</a>
+            <a class="download" href="./assets/square-root-hd-code.mp4" download="fast-rua-whiteboard-hd.mp4">MP4</a>
           </div>
         </div>
         <div class="demo-bar">
@@ -46,44 +46,44 @@
         </div>
         <div id="player" class="player">
           <div id="screen" class="screen">
-            <video id="video" muted playsinline controls preload="metadata" poster="./assets/poster.jpg?v=one-dark"
+            <video id="video" muted playsinline controls preload="metadata" width="1764" height="1080" poster="./assets/square-root-hd.jpg"
                    aria-label="A Franka Research 3 writes x equals 4 on a whiteboard">
-              <source src="./assets/square-root.mp4?v=one-dark" type="video/mp4">
-              <source src="./assets/square-root.webm?v=one-dark" type="video/webm">
+              <source src="./assets/square-root-hd.mp4" type="video/mp4">
+              <source src="./assets/square-root-hd.webm" type="video/webm">
             </video>
             <button id="start" class="start" type="button" aria-label="Play the demo" hidden><span class="play-mark" aria-hidden="true"></span></button>
-            <aside id="overlay" class="overlay" aria-label="Synchronized model reply and Python code" hidden>
-              <div class="overlay-header">
-                <span>MODEL OUTPUT</span>
-                <span id="cue-label"></span>
-              </div>
-              <div class="overlay-body">
-                <div id="reply-block" class="reply-block" hidden>
-                  <div class="output-label">MODEL REPLY</div>
-                  <p id="cue-reply"></p>
-                </div>
-                <div class="output-label python-label">PYTHON</div>
-                <pre id="code-scroll" tabindex="0" aria-label="Scrollable Python code for the current turn"><code id="cue-code"></code></pre>
-              </div>
-            </aside>
           </div>
           <div class="transport" id="transport" hidden>
             <button id="play" class="play" type="button" aria-label="Play" aria-controls="video"><span class="play-mark" aria-hidden="true"></span></button>
-            <input id="seek" type="range" min="0" max="28" step="0.01" value="0" aria-label="Playback position">
-            <span id="time" class="time">0:00 / 0:28</span>
+            <input id="seek" type="range" min="0" max="24.2" step="0.01" value="0" aria-label="Playback position">
+            <span id="time" class="time">0:00 / 0:24</span>
             <button id="fullscreen" class="fullscreen" type="button" aria-label="Full screen" aria-controls="player"><span aria-hidden="true"></span></button>
           </div>
+          <aside id="overlay" class="overlay" aria-label="Synchronized model reply and Python code" hidden>
+            <div class="overlay-header">
+              <span>MODEL OUTPUT</span>
+              <span id="cue-label"></span>
+            </div>
+            <div class="overlay-body">
+              <div id="reply-block" class="reply-block" hidden>
+                <div class="output-label">MODEL REPLY</div>
+                <p id="cue-reply"></p>
+              </div>
+              <div class="output-label python-label">PYTHON</div>
+              <pre id="code-scroll" tabindex="0" aria-label="Scrollable Python code for the current turn"><code id="cue-code"></code></pre>
+            </div>
+          </aside>
           <p id="error" class="error" hidden role="status">The video could not play. Download the MP4 to watch it.</p>
         </div>
 
-        <p class="details">Franka Research 3 <span aria-hidden="true">·</span> Qwen 27B <span aria-hidden="true">·</span> 28 s</p>
+        <p class="details">Franka Research 3 <span aria-hidden="true">·</span> Qwen 27B <span aria-hidden="true">·</span> 24 s</p>
       </section>
 
       <section class="additional-demos" aria-labelledby="more-demos">
         <div class="gallery-heading">
           <h2 id="more-demos">More Real-World Demos</h2>
         </div>
-        <div class="demo-grid">
+        <div class="demo-grid demo-grid-landscape">
           <figure class="demo-clip">
             <figcaption id="demo-arithmetic">Writing an arithmetic answer <time datetime="PT16S">0:16</time></figcaption>
             <video controls muted playsinline preload="none" width="1920" height="1080"
@@ -130,6 +130,6 @@
       </section>
     </main>
   </div>
-  <script type="application/json" id="trace">[{"turn": 1, "at": 1.216, "until": 1.307, "reply": "I’ll read the full equation, compute the answer, and write it just to the right of the equals sign without opening the gripper.", "code": "print(robot.task)\nprint(robot.state())\nrobot.look('over_shoulder', crop=(275,195,450,355), zoom=3)\nprint(robot.camera('over_shoulder'))"}, {"turn": 2, "at": 2.224, "until": 2.329, "reply": "", "code": "for label,p in [('board1',(345,285)),('board2',(355,310)),('board3',(320,275)),('first_x',(339,247)),('equals',(344,270)),('radical_x',(367,230)),('three',(383,302))]:\n    print(label, robot.to_world('over_shoulder',p))\nrobot.look('wrist', crop=(205,155,450,295), zoom=3)"}, {"turn": 3, "at": 3.661, "until": 7.134, "reply": "The equation is √x + 1 = 3, so x = 4. I’ll measure the writing frame and hover above the blank space to the right of the equals sign.", "code": "board_z = 0.082\nfirst_xy = np.array([0.428,0.031])\neq_xy = np.array([0.432,-0.043])\nu_right = (eq_xy-first_xy)/np.linalg.norm(eq_xy-first_xy)\nu_down = np.array([u_right[1],-u_right[0]])\nH=0.075; W=0.040\nans_xy=eq_xy+0.042*u_right\nprint('right vector',u_right,'down vector',u_down,'answer start',ans_xy)\ndef pt_xy(sr,sd):\n    return ans_xy+(sr*W)*u_right+(sd*H)*u_down\nstrokes=[ [(-0.25,-0.5),(-0.4,0.1),(0.45,0.1)],[(0.15,-0.5),(0.15,0.5)] ]\np0=pt_xy(*strokes[0][0])\nprint('p0',p0)\nhover=(float(p0[0]),float(p0[1]),board_z+0.125)\nprint(robot.goto(hover,pitch=90,yaw=180,roll=0))\nrobot.look('all',tile=True)"}, {"turn": 4, "at": 7.762, "until": 9.803, "reply": "", "code": "touch=robot.goto((float(p0[0]),float(p0[1]),max(board_z+0.040,0.120)),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(touch)\ncontact_z=float(robot.state().at[2])\nprint('contact_z',contact_z)\nrobot.look('all',tile=True)"}, {"turn": 5, "at": 10.731, "until": 11.612, "reply": "The marker stopped at the whiteboard surface. I’ll keep it in contact, press down 4 mm, and trace the first stroke of the “4.”", "code": "z_write=max(contact_z-0.004,0.105)\nprint('writing z',z_write)\npress=robot.goto((float(p0[0]),float(p0[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(press)\nrobot.look('over_shoulder',crop=(310,225,405,320),zoom=4)\nprint(robot.state())"}, {"turn": 6, "at": 12.371, "until": 15.207, "reply": "", "code": "for waypoint in strokes[0][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    move=robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12)\n    print(move)\n    print(robot.state())\n    robot.look('all',tile=True)"}, {"turn": 7, "at": 16.157, "until": 17.811, "reply": "The first stroke is complete. I’ll lift the marker slightly, move to the start of the vertical stroke, and lower it back to the board.", "code": "lift=robot.goto(by=(0,0,0.030),pitch=90,yaw=180,roll=0)\nprint(lift)\nif lift.ok:\n    p1=pt_xy(*strokes[1][0])\n    print('second stroke start',p1)\n    above=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\n    print(above)\n    if above.ok:\n        print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"}, {"turn": 8, "at": 18.474, "until": 21.217, "reply": "", "code": "p1=pt_xy(*strokes[1][0])\nprint('second stroke start',p1)\nabove=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\nprint(above)\nif above.ok:\n    print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"}, {"turn": 9, "at": 21.903, "until": 23.649, "reply": "", "code": "for waypoint in strokes[1][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    print(robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12))\nrobot.look('all',tile=True)"}, {"turn": 10, "at": 24.463, "until": 25.992, "reply": "The “4” is written. I’ll lift the marker clear and withdraw to the side, keeping the gripper closed, then check the completed equation.", "code": "clear=robot.goto(by=(0,0,0.10),pitch=90,yaw=180,roll=0)\nprint(clear)\nrobot.look('all',tile=True)\nprint(robot.state())"}]</script>
+  <script type="application/json" id="trace">[{"turn":3,"at":0.861,"until":4.334,"reply":"The equation is √x + 1 = 3, so x = 4. I’ll measure the writing frame and hover above the blank space to the right of the equals sign.","code":"board_z = 0.082\nfirst_xy = np.array([0.428,0.031])\neq_xy = np.array([0.432,-0.043])\nu_right = (eq_xy-first_xy)/np.linalg.norm(eq_xy-first_xy)\nu_down = np.array([u_right[1],-u_right[0]])\nH=0.075; W=0.040\nans_xy=eq_xy+0.042*u_right\nprint('right vector',u_right,'down vector',u_down,'answer start',ans_xy)\ndef pt_xy(sr,sd):\n    return ans_xy+(sr*W)*u_right+(sd*H)*u_down\nstrokes=[ [(-0.25,-0.5),(-0.4,0.1),(0.45,0.1)],[(0.15,-0.5),(0.15,0.5)] ]\np0=pt_xy(*strokes[0][0])\nprint('p0',p0)\nhover=(float(p0[0]),float(p0[1]),board_z+0.125)\nprint(robot.goto(hover,pitch=90,yaw=180,roll=0))\nrobot.look('all',tile=True)"},{"turn":4,"at":4.962,"until":7.003,"reply":"","code":"touch=robot.goto((float(p0[0]),float(p0[1]),max(board_z+0.040,0.120)),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(touch)\ncontact_z=float(robot.state().at[2])\nprint('contact_z',contact_z)\nrobot.look('all',tile=True)"},{"turn":5,"at":7.931,"until":8.812,"reply":"The marker stopped at the whiteboard surface. I’ll keep it in contact, press down 4 mm, and trace the first stroke of the “4.”","code":"z_write=max(contact_z-0.004,0.105)\nprint('writing z',z_write)\npress=robot.goto((float(p0[0]),float(p0[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08)\nprint(press)\nrobot.look('over_shoulder',crop=(310,225,405,320),zoom=4)\nprint(robot.state())"},{"turn":6,"at":9.571,"until":12.407,"reply":"","code":"for waypoint in strokes[0][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    move=robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12)\n    print(move)\n    print(robot.state())\n    robot.look('all',tile=True)"},{"turn":7,"at":13.357,"until":15.011,"reply":"The first stroke is complete. I’ll lift the marker slightly, move to the start of the vertical stroke, and lower it back to the board.","code":"lift=robot.goto(by=(0,0,0.030),pitch=90,yaw=180,roll=0)\nprint(lift)\nif lift.ok:\n    p1=pt_xy(*strokes[1][0])\n    print('second stroke start',p1)\n    above=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\n    print(above)\n    if above.ok:\n        print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"},{"turn":8,"at":15.674,"until":18.417,"reply":"","code":"p1=pt_xy(*strokes[1][0])\nprint('second stroke start',p1)\nabove=robot.goto((float(p1[0]),float(p1[1]),z_write+0.030),pitch=90,yaw=180,roll=0)\nprint(above)\nif above.ok:\n    print(robot.goto((float(p1[0]),float(p1[1]),z_write),pitch=90,yaw=180,roll=0,speed=0.08))\nrobot.look('all',tile=True)"},{"turn":9,"at":19.103,"until":20.849,"reply":"","code":"for waypoint in strokes[1][1:]:\n    target=(float(pt_xy(*waypoint)[0]),float(pt_xy(*waypoint)[1]),z_write)\n    print('waypoint',target)\n    print(robot.goto(target,pitch=90,yaw=180,roll=0,speed=0.12))\nrobot.look('all',tile=True)"},{"turn":10,"at":21.663,"until":23.192,"reply":"The “4” is written. I’ll lift the marker clear and withdraw to the side, keeping the gripper closed, then check the completed equation.","code":"clear=robot.goto(by=(0,0,0.10),pitch=90,yaw=180,roll=0)\nprint(clear)\nrobot.look('all',tile=True)\nprint(robot.state())"}]</script>
 </body>
 </html>

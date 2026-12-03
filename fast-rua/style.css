@@ -52,14 +52,14 @@ button { cursor: pointer; font: inherit; }
 .switch[aria-checked="true"] .switch-track { background: var(--blue); }
 .switch[aria-checked="true"] .switch-track::after { transform: translateX(.78rem); }
 .switch:hover, .download:hover { background: var(--blue-pale); }
-.player { overflow: hidden; border: 1px solid var(--blue-deep); border-radius: 12px; background: var(--player); box-shadow: 0 9px 25px #364b571a; }
-.screen { display: grid; isolation: isolate; position: relative; aspect-ratio: 16/9; background: var(--player); }
+.player { position: relative; overflow: hidden; border: 1px solid var(--blue-deep); border-radius: 12px; background: var(--player); box-shadow: 0 9px 25px #364b571a; }
+.screen { display: grid; isolation: isolate; position: relative; aspect-ratio: 49/30; background: var(--player); }
 video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; }
 .start { place-self: center; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 4.45rem; height: 4.45rem; padding: 0; background: var(--blue-pale); color: var(--blue-deep); border: 1px solid #fff; border-radius: 50%; box-shadow: 0 4px 28px #2023276b; }
 .start:hover { background: #fff; }
 .play-mark { display: block; width: 0; height: 0; border-top: .42rem solid transparent; border-bottom: .42rem solid transparent; border-left: .65rem solid currentColor; margin-left: .12rem; }
 .start .play-mark { border-top-width: .64rem; border-bottom-width: .64rem; border-left-width: 1rem; margin-left: .24rem; }
-.overlay { position: absolute; top: 14px; right: 14px; width: min(36%, 29rem); max-height: calc(100% - 28px); overflow: hidden; display: flex; flex-direction: column; background: #282c34; border: 1px solid #3e4451; border-radius: 8px; color: #abb2bf; }
+.overlay { position: absolute; z-index: 1; top: 14px; right: 14px; width: min(36%, 29rem); max-height: calc(100% - 28px); overflow: hidden; display: flex; flex-direction: column; background: #282c34; border: 1px solid #3e4451; border-radius: 8px; color: #abb2bf; }
 .overlay-header { display: flex; flex: none; justify-content: space-between; padding: .38rem .64rem; border-bottom: 1px solid #3e4451; background: #21252b; color: #abb2bf; font: 500 .8rem/1.25 var(--mono); letter-spacing: .06em; }
 .overlay-body { display: flex; flex-direction: column; min-height: 0; }
 .output-label { color: #61afef; font: 500 clamp(.62rem, 1vw, .76rem)/1.4 var(--mono); letter-spacing: .06em; }
@@ -91,8 +91,10 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
 .details span { margin-inline: .28em; }
 
 .additional-demos { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 3vw, 2.15rem) 3rem; }
-.demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
-.demo-grid-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 43rem; margin: 1.4rem auto 0; }
+.demo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
+.demo-grid-landscape > .demo-clip { grid-column: span 2; }
+.demo-grid-landscape > .demo-clip:last-child { grid-column: 2 / span 2; }
+.demo-grid-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 37rem; margin: 1.4rem auto 0; }
 .demo-clip { display: flex; flex-direction: column; min-width: 0; margin: 0; }
 .demo-clip figcaption { display: flex; justify-content: space-between; gap: .45rem; align-items: baseline; margin-bottom: .45rem; color: var(--blue-deep); font-size: .92rem; font-weight: 650; }
 .demo-clip time { color: var(--sub); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -110,10 +112,13 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
   .intro { padding: 2.7rem 0 2.4rem; }
   .intro p { margin-top: .5rem; }
   .demo-bar { align-items: flex-start; flex-wrap: wrap; }
-  .overlay { top: 6px; right: 6px; width: min(55%, 24rem); max-height: calc(100% - 12px); }
-  .overlay-header { padding: .25rem .4rem; font-size: .72rem; }
+  .overlay { position: static; width: 100%; max-height: 14rem; border-width: 1px 0 0; border-radius: 0; }
+  .overlay-header { padding: .35rem .64rem; font-size: .75rem; }
+  .overlay pre { font-size: .75rem; }
   .reply-block { max-height: 5.8rem; overflow: auto; }
   .demo-grid { grid-template-columns: 1fr; }
+  .demo-grid-landscape > .demo-clip,
+  .demo-grid-landscape > .demo-clip:last-child { grid-column: auto; }
   .demo-grid-portrait { max-width: 24rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
