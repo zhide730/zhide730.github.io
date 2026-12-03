@@ -93,12 +93,14 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
 .additional-demos { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 3vw, 2.15rem) 3rem; }
 .demo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
 .demo-grid-landscape > .demo-clip { grid-column: span 2; }
-.demo-grid-landscape > .demo-clip:last-child { grid-column: 2 / span 2; }
+.demo-grid-landscape > .demo-clip:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 .demo-grid-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 37rem; margin: 1.4rem auto 0; }
+.demo-grid-final { margin-top: 1.4rem; }
 .demo-clip { display: flex; flex-direction: column; min-width: 0; margin: 0; }
 .demo-clip figcaption { display: flex; justify-content: space-between; gap: .45rem; align-items: baseline; margin-bottom: .45rem; color: var(--blue-deep); font-size: .92rem; font-weight: 650; }
 .demo-clip time { color: var(--sub); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 500; }
 .demo-clip video { width: 100%; height: auto; aspect-ratio: 16/9; margin-top: auto; border: 1px solid var(--blue-deep); border-radius: 9px; background: var(--player); }
+.demo-clip video[width="1764"] { aspect-ratio: 49/30; }
 .demo-grid-portrait video { aspect-ratio: 9/16; }
 
 @media (max-width: 950px) {
@@ -118,7 +120,7 @@ video { display: block; width: 100%; height: 100%; min-width: 0; object-fit: con
   .reply-block { max-height: 5.8rem; overflow: auto; }
   .demo-grid { grid-template-columns: 1fr; }
   .demo-grid-landscape > .demo-clip,
-  .demo-grid-landscape > .demo-clip:last-child { grid-column: auto; }
+  .demo-grid-landscape > .demo-clip:last-child:nth-child(odd) { grid-column: auto; }
   .demo-grid-portrait { max-width: 24rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
