@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,pre:focus-visible{outli
 .paper.highlighted .paper-visual{width:224px;height:auto;aspect-ratio:26/15}
 .paper h3{font-size:16px;line-height:1.4;margin:0 0 3px}
 .paper-authors{margin:0 0 3px;line-height:1.4;text-wrap:pretty}
+.paper-author-note{margin:0 0 4px;font-size:0.9em;line-height:1.4}
 .paper-venue{line-height:1.5}
 .paper-links{line-height:1.6}
 .paper-links button{font-size:16px}
