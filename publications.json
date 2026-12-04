@@ -1,5 +1,23 @@
 [
   {
+    "id": "fast-rua",
+    "short": "Fast-RUA",
+    "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+    "authors": "Yanjiang Guo, Haodong Yan, Zhide Zhong, Tun Ban, Xiang Ji, Chenxin Liu, Yichen Liu, Qingzhou Lu, Yibo Ma, Chengming Shi, Qingyuan Yang, Puzhen Yuan, Shunkai Zhou, Xiang Zhu, Haoang Li, Jianyu Chen",
+    "year": 2026,
+    "venueLabel": "arXiv",
+    "paper": "https://arxiv.org/abs/2612.06021",
+    "project": "https://roboterax.github.io/Fast-RUA/",
+    "code": "https://github.com/roboterax/Fast-RUA",
+    "role": "Core contributor",
+    "image": "assets/papers/fast-rua.webp",
+    "imageAlt": "Fast-RUA training in simulation and deployment on a physical robot.",
+    "description": "A locally deployed robot-use agent combines concise reasoning with 3D perception tools. It learns in simulation and makes tool calls in under one second on real-world manipulation tasks.",
+    "bibtex": "@misc{guo2026fastrua,\n  title = {{Fast-RUA: Post-Training a Real-Time Robot-Use Agent}},\n  author = {Yanjiang Guo and Haodong Yan and Zhide Zhong and Tun Ban and Xiang Ji and Chenxin Liu and Yichen Liu and Qingzhou Lu and Yibo Ma and Chengming Shi and Qingyuan Yang and Puzhen Yuan and Shunkai Zhou and Xiang Zhu and Haoang Li and Jianyu Chen},\n  year = {2026},\n  eprint = {2612.06021},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.RO},\n  url = {https://arxiv.org/abs/2612.06021}\n}",
+    "firstAuthor": false,
+    "equalContribution": false
+  },
+  {
     "id": "vpp2",
     "short": "VPP2",
     "featured": true,
