@@ -75,6 +75,7 @@ pre{max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;fo
  .education-row{flex-direction:column;gap:5px}.dialog-actions{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:420px){
+ .paper-authors:has(br)>span:first-child,.paper-authors:has(br)>span:first-child strong{font-size:clamp(12px,3.75vw,15px)}
  .paper{grid-template-columns:1fr}.paper-media{padding:14px 16px 0}.paper-media .one{width:160px;height:112px;margin:auto}.paper-info{padding:12px 16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

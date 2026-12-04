@@ -22,7 +22,7 @@ function paperHTML(paper) {
   return `<article class="paper publication-card${paper.featured ? ' highlighted' : ''}${visual ? '' : ' no-image'}" data-paper-id="${escapeHTML(paper.id)}">
     ${visual}<div class="paper-info">
     <h3><a class="papertitle" href="${escapeHTML(paper.paper)}" target="_blank" rel="noopener noreferrer">${escapeHTML(paper.title)}</a></h3>
-    <p class="paper-authors">${authorHTML(paper.authors)}</p>
+    <p class="paper-authors">${paper.authors.split(',\n').map(line => `<span>${authorHTML(line)}</span>`).join('<br>')}</p>
     ${paper.authorNote ? `<p class="paper-author-note">${escapeHTML(paper.authorNote)}</p>` : ''}
     <div class="paper-venue"><em>${escapeHTML(paper.venueLabel)}</em>, ${paper.year}</div>
     <div class="paper-links">${links}</div>${paper.description ? `<p class="paper-desc paper-summary">${escapeHTML(paper.description)}</p>` : ''}</div></article>`;
