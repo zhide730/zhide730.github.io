@@ -95,11 +95,19 @@ $('#publication-list').addEventListener('click', event => {
   }
 });
 $('#close-citation').addEventListener('click', () => $('#citation-dialog').close());
-$('#citation-dialog').addEventListener('click', event => {
-  if (event.target !== $('#citation-dialog')) return;
+document.querySelectorAll('.bio-links [aria-controls]').forEach(link => {
+  const dialog = document.getElementById(link.getAttribute('aria-controls'));
+  link.addEventListener('click', event => {
+    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
   const rect = event.target.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
-});
+}));
 $('#citation-dialog').addEventListener('close', () => lastCitationButton?.focus());
 $('#copy-citation').addEventListener('click', async () => {
   try {
